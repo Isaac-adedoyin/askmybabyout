@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For my Princess ❤️</title>
+  <!-- Google Fonts for sweet and modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playpen+Sans:wght@300;400;600;800&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Background Background -->
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <!-- CONTAINER 1: INTERACTIVE ENVELOPE -->
+  <div class="envelope-container" id="envelope-container">
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-front"></div>
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal-container" id="envelope-seal-btn">
+          <img src="assets/envelope_seal.png" alt="Seal" class="envelope-seal">
+          <span class="seal-click-prompt">Click to Open</span>
+        </div>
+        <div class="letter-preview">
+          <p>For my Princess... ❤️</p>
+        </div>
+      </div>
+    </div>
+    <h1 class="envelope-heading">You have a special letter waiting...</h1>
+  </div>
+
+  <!-- CONTAINER 2: THE MAIN PROPOSAL CARD (hidden initially, revealed as letter slides out) -->
+  <div class="proposal-card hidden" id="proposal-card">
+    <div class="card-inner">
+      <h1 class="card-title">Hey princess... ✨</h1>
+      
+      <!-- Graphic Illustration -->
+      <div class="illustration-container">
+        <img src="assets/cute_couple.png" alt="Cute Couple Bear and Bunny" class="cute-couple-img">
+      </div>
+
+      <!-- Reasons Carousel Section -->
+      <div class="carousel-section">
+        <h3 class="carousel-heading">Why you should say yes...</h3>
+        <div class="carousel-container">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <span class="slide-icon">🐻🐰</span>
+              <p class="slide-text">You are the absolute sweetest part of my day</p>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <span class="slide-icon">🍕🥐</span>
+              <p class="slide-text">I promise to always keep you fed with yummy treats and endless love</p>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <span class="slide-icon">🤡🍿</span>
+              <p class="slide-text">I'll spend every single day finding new ways to make you smile</p>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <span class="slide-icon">💖✨</span>
+              <p class="slide-text">You make my heart flutter and skip a beat every time I see you</p>
+            </div>
+          </div>
+          
+          <!-- Carousel Dots Navigation -->
+          <div class="carousel-dots" id="carousel-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Big Question -->
+      <div class="question-container">
+        <h2 class="question-text">Will you make me the happiest person and go out with me? 🥺💖</h2>
+        
+        <div class="buttons-container">
+          <button class="btn btn-yes" id="btn-yes">YES! ❤️</button>
+          <button class="btn btn-no" id="btn-no">No 😢</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER 3: SUCCESS STATE (Confetti, planning options, date ticket) -->
+  <div class="success-screen hidden" id="success-screen">
+    <div class="success-header">
+      <h1 class="success-title">Yay! My Princess Said Yes! 🎉💖</h1>
+      <p class="success-subtitle">My heart is so full! Let's lock in Wednesday's details:</p>
+    </div>
+
+    <!-- Restaurant Entry -->
+    <div class="restaurant-selector">
+      <label for="restaurant-input" class="restaurant-label">Which restaurant did you want to try, princess? 🍽️✨</label>
+      <input type="text" id="restaurant-input" class="restaurant-input" placeholder="Type restaurant name here... 🍝" autocomplete="off">
+    </div>
+
+    <!-- Generated Ticket -->
+    <div class="ticket-container">
+      <div class="ticket-badge">Arcade & Dinner Voucher</div>
+      <div class="ticket">
+        <div class="ticket-left">
+          <div class="ticket-title">ARCADE & DINNER TICKET</div>
+          <div class="ticket-detail">
+            <span class="detail-label">PASSENGER:</span>
+            <span class="detail-val">My Princess 👑</span>
+          </div>
+          <div class="ticket-detail">
+            <span class="detail-label">EVENT:</span>
+            <span class="detail-val">Arcade & Dinner Date 👾🍕</span>
+          </div>
+          <div class="ticket-detail">
+            <span class="detail-label">VENUE:</span>
+            <span class="detail-val" id="ticket-venue">Your Choice! 🍽️</span>
+          </div>
+          <div class="ticket-detail">
+            <span class="detail-label">WHEN:</span>
+            <span class="detail-val">This Wednesday 🗓️</span>
+          </div>
+          <div class="ticket-detail">
+            <span class="detail-label">STATUS:</span>
+            <span class="detail-val status-confirmed">CONFIRMED 💖</span>
+          </div>
+        </div>
+        <div class="ticket-right">
+          <div class="barcode"></div>
+          <div class="ticket-num">№ 0812-2026</div>
+        </div>
+      </div>
+      <p class="ticket-instruction">✨ Take a screenshot of this ticket and send it to me! ✨</p>
+    </div>
+  </div>
+
+  <!-- canvas-confetti library from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Main Script -->
+  <script src="index.js"></script>
+</body>
+</html>

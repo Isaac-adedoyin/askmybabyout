@@ -1,0 +1,826 @@
+/* ==========================================
+   CSS RESET & VARIABLES
+   ========================================== */
+:root {
+  --primary-pink: #ff7597;
+  --primary-pink-hover: #ff527b;
+  --secondary-peach: #ffb8b8;
+  --accent-gold: #ffcf75;
+  --accent-cream: #fffdf9;
+  --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #fff6e6 100%);
+  --text-dark: #4f3f43;
+  --text-light: #8e7a7e;
+  --shadow-main: 0 15px 35px rgba(255, 117, 151, 0.15);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.05);
+  --border-radius: 24px;
+  --font-heading: 'Comfortaa', cursive;
+  --font-body: 'Playpen Sans', cursive;
+  --font-script: 'Pacifico', cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* ==========================================
+   FLOATING HEARTS BACKGROUND
+   ========================================== */
+.hearts-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart-particle {
+  position: absolute;
+  color: var(--primary-pink);
+  opacity: 0.15;
+  font-size: 1.5rem;
+  animation: floatUp 8s linear infinite;
+  bottom: -50px;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.25;
+  }
+  90% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   INTERACTIVE ENVELOPE (STAGED VISUALS)
+   ========================================== */
+.envelope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope-container.fade-out {
+  opacity: 0;
+  transform: scale(0.9) translateY(-30px);
+  pointer-events: none;
+  position: absolute;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background-color: #ffdce5;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  perspective: 1000px;
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.envelope {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Front & Back decorative shapes */
+.envelope-front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 110px solid transparent;
+  border-bottom: 110px solid #ffcad6;
+  border-left: 160px solid #ffb8c7;
+  border-right: 160px solid #ffb8c7;
+  border-radius: 0 0 12px 12px;
+  z-index: 3;
+}
+
+.envelope-back {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 110px solid transparent;
+  border-bottom: 110px solid #ffccd7;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  z-index: 1;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 120px solid #ffaec0;
+  transform-origin: top;
+  z-index: 4;
+  transition: transform 0.6s ease-in-out, border-top-color 0.6s;
+}
+
+/* Seal container holding the custom seal image */
+.envelope-seal-container {
+  position: absolute;
+  top: 90px;
+  left: calc(50% - 40px);
+  width: 80px;
+  height: 80px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+.envelope-seal {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 4px 8px rgba(255, 117, 151, 0.4));
+  animation: pulseSeal 2s infinite ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.envelope-seal-container:hover .envelope-seal {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.seal-click-prompt {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+}
+
+@keyframes pulseSeal {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.letter-preview {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  right: 20px;
+  background-color: var(--accent-cream);
+  padding: 15px;
+  border-radius: 8px;
+  z-index: 2;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--primary-pink);
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Heading below envelope */
+.envelope-heading {
+  margin-top: 30px;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+/* Opening states triggered by Javascript */
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  border-top-color: #ffaec0;
+  z-index: 1; /* flip behind so letter can slide up */
+}
+
+.envelope.open .envelope-seal-container {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope.open .letter-preview {
+  transform: translateY(-80px);
+}
+
+/* ==========================================
+   THE MAIN PROPOSAL CARD
+   ========================================== */
+.proposal-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--accent-cream);
+  border: 4px solid #fff5f7;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  padding: 30px;
+  z-index: 10;
+  text-align: center;
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.proposal-card.hidden {
+  display: none;
+  opacity: 0;
+  transform: scale(0.8) translateY(50px);
+}
+
+.card-title {
+  font-family: var(--font-script);
+  font-size: 2.8rem;
+  color: var(--primary-pink);
+  margin-bottom: 20px;
+  animation: waveText 3s infinite ease-in-out;
+}
+
+@keyframes waveText {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Couple Illustration */
+.illustration-container {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: #fff0f3;
+  padding: 10px;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cute-couple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Carousel Section */
+.carousel-section {
+  background: #fff8f9;
+  border: 2px dashed #ffd8e2;
+  border-radius: 16px;
+  padding: 15px 15px 12px;
+  margin-bottom: 25px;
+}
+
+.carousel-heading {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.carousel-container {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.carousel-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(15px) scale(0.95);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.slide-icon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.slide-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.4;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffd2dc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: var(--primary-pink);
+  transform: scale(1.3);
+  width: 18px;
+  border-radius: 4px;
+}
+
+/* Question Area */
+.question-container {
+  margin-top: 15px;
+}
+
+.question-text {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 60px; /* room for yes growth */
+  position: relative;
+}
+
+.btn {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-yes {
+  background-color: var(--primary-pink);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 117, 151, 0.4);
+  z-index: 10;
+}
+
+.btn-yes:hover {
+  background-color: var(--primary-pink-hover);
+  transform: scale(1.05);
+}
+
+.btn-no {
+  background-color: #eae1e3;
+  color: var(--text-light);
+  z-index: 5;
+  transition: left 0.15s ease, top 0.15s ease, transform 0.2s ease;
+}
+
+/* Static fallback positioning styling for absolute movements */
+.btn-no.dodging {
+  position: absolute;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   SUCCESS SCREEN
+   ========================================== */
+.success-screen {
+  width: 100%;
+  max-width: 580px;
+  background: var(--accent-cream);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  padding: 35px;
+  z-index: 10;
+  text-align: center;
+  animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.success-screen.hidden {
+  display: none;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-title {
+  font-family: var(--font-script);
+  font-size: 3rem;
+  color: var(--primary-pink);
+  margin-bottom: 5px;
+}
+
+.success-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+/* Date Planner grid */
+.date-planner {
+  margin-top: 10px;
+}
+
+.planner-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: var(--text-dark);
+}
+
+.planner-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.planner-card {
+  background: white;
+  border: 2px solid #f2eaec;
+  border-radius: 16px;
+  padding: 15px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.planner-card:hover {
+  transform: translateY(-3px);
+  border-color: #ffd0dc;
+  box-shadow: 0 5px 15px rgba(255, 117, 151, 0.08);
+}
+
+.planner-card.selected {
+  border-color: var(--primary-pink);
+  background: #fff5f7;
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(255, 117, 151, 0.12);
+}
+
+.planner-card-icon {
+  font-size: 1.8rem;
+}
+
+.planner-card h3 {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+.planner-card p {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  line-height: 1.3;
+}
+
+/* Restaurant selector container and input styles */
+.restaurant-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #fffcfd;
+  border: 2px dashed #ffd8e2;
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 440px;
+  margin: 20px auto 0;
+  width: 100%;
+}
+
+.restaurant-label {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.restaurant-input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid #f2eaec;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.restaurant-input:focus {
+  border-color: var(--primary-pink);
+  background: #fff5f7;
+  box-shadow: 0 0 10px rgba(255, 117, 151, 0.1);
+}
+
+/* Ticket Styling */
+.ticket-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.ticket-badge {
+  background: var(--accent-gold);
+  color: var(--text-dark);
+  font-family: var(--font-heading);
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: -12px;
+  z-index: 12;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-transform: uppercase;
+}
+
+.ticket {
+  width: 100%;
+  max-width: 440px;
+  height: 140px;
+  background: #fffcf7;
+  border: 2px dashed #f5dbb2;
+  border-radius: 12px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(245, 219, 178, 0.3);
+  position: relative;
+}
+
+/* Vintage punch holes at the ends */
+.ticket::before, .ticket::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-cream);
+  top: calc(50% - 10px);
+}
+
+.ticket::before {
+  left: -11px;
+  border-right: 2px dashed #f5dbb2;
+}
+
+.ticket::after {
+  right: -11px;
+  border-left: 2px dashed #f5dbb2;
+}
+
+.ticket-left {
+  flex: 3;
+  padding: 15px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  border-right: 2px dashed #f5dbb2;
+}
+
+.ticket-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #c9933c;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.ticket-detail {
+  display: flex;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+
+.detail-label {
+  color: var(--text-light);
+  width: 80px;
+  font-weight: 600;
+}
+
+.detail-val {
+  color: var(--text-dark);
+  font-weight: 800;
+}
+
+.status-confirmed {
+  color: var(--primary-pink);
+}
+
+.ticket-right {
+  flex: 1;
+  background: #fffbf2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.barcode {
+  width: 35px;
+  height: 70px;
+  background: repeating-linear-gradient(
+    90deg,
+    #4a3c26,
+    #4a3c26 2px,
+    transparent 2px,
+    transparent 5px,
+    #4a3c26 5px,
+    #4a3c26 8px,
+    transparent 8px,
+    transparent 10px
+  );
+}
+
+.ticket-num {
+  font-size: 0.65rem;
+  color: #c9933c;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.ticket-instruction {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 15px;
+}
+
+
+
+/* ==========================================
+   RESPONSIVE STYLING (Mobile Friendly)
+   ========================================== */
+@media (max-width: 550px) {
+  body {
+    padding: 12px;
+  }
+  
+  .proposal-card {
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 2.2rem;
+  }
+
+  .illustration-container {
+    width: 140px;
+    height: 140px;
+  }
+
+  .carousel-section {
+    padding: 10px;
+  }
+
+  .carousel-container {
+    height: 120px;
+  }
+
+  .slide-text {
+    font-size: 0.85rem;
+  }
+
+  /* Date selector items vertically stacked on very small screens */
+  .planner-options {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .planner-card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 12px 15px;
+    gap: 15px;
+  }
+
+  .planner-card-icon {
+    font-size: 1.5rem;
+  }
+
+  .ticket {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .ticket::before, .ticket::after {
+    display: none;
+  }
+
+  .ticket-left {
+    border-right: none;
+    border-bottom: 2px dashed #f5dbb2;
+    padding: 15px;
+  }
+
+  .ticket-right {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 15px;
+    width: 100%;
+  }
+
+  .barcode {
+    height: 25px;
+    width: 100px;
+    background: repeating-linear-gradient(
+      90deg,
+      #4a3c26,
+      #4a3c26 2px,
+      transparent 2px,
+      transparent 5px,
+      #4a3c26 5px,
+      #4a3c26 8px,
+      transparent 8px,
+      transparent 10px
+    );
+  }
+
+  .ticket-num {
+    margin-top: 0;
+  }
+}
